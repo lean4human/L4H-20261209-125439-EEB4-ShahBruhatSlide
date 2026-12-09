@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-125439-EEB4-ShahBruhatSlide",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every bad pair $u\\le w$ in the strong Bruhat order on $S_n$, do there exist two distinct competing saturated chains from $u$ to $w$ related by a slide, as in Shah’s Example 4.2?\n\nFor a cover swapping positions $a<b$, give the cover the label $x_a+\\cdots+x_{b-1}$. The weight $m_C$ of a saturated chain $C$ is the product of its labels. The pair $u\\le w$ is bad if no chain weight has support equal to the union of the supports of all chain weights from $u$ to $w$.\n\nFor each nonempty consecutive window $W\\subseteq\\{1,\\ldots,n-1\\}$, let $g_C(W)$ count the steps of $C$ whose labels involve only variables with indices in $W$. A chain competes if $g_C$ is minimal in the componentwise order among the window vectors of the saturated chains from $u$ to $w$.\n\nIn a slide, the first chain exchanges a pair of values and then performs a sequence of position swaps. The second chain performs that same sequence of position swaps in the same order and then exchanges the same pair of values in their current positions.",
+          "title": "Bruhat slides between competing chains in bad intervals (Shah’s Open Problem 3)",
+          "value": "A slide would give a uniform relation between competing chains in every interval where no single chain produces all the monomials of its Postnikov–Stanley polynomial."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，以及 $S_n$ 的强 Bruhat 序中每个坏对 $u\\le w$，是否总有两条不同的竞争饱和链从 $u$ 到 $w$，且其中一条可由另一条按 Shah 例 4.2 滑移得到？\n\n交换位置 $a<b$ 的覆盖步带有标签 $x_a+\\cdots+x_{b-1}$。饱和链 $C$ 的权 $m_C$ 是各步标签的乘积。若从 $u$ 到 $w$ 的所有链权的支撑之并无法由任何一条链的链权支撑实现，则称 $u\\le w$ 为坏对。\n\n对每个由连续指标组成的非空窗口 $W\\subseteq\\{1,\\ldots,n-1\\}$，记 $g_C(W)$ 为链 $C$ 上标签只含指标在 $W$ 中的变量的步数。如果 $g_C$ 在从 $u$ 到 $w$ 的所有饱和链的窗口向量中，按逐分量偏序为极小元，则称 $C$ 为竞争链。\n\n滑移的第一条链先交换一对值，再依次执行一列位置交换。第二条链先按相同顺序执行这列位置交换，最后在这两个值当时所在的位置交换同一对值。",
+          "title": "强 Bruhat 序坏区间中竞争链的滑移（Shah 开放问题 3）",
+          "value": "若每个坏区间都有滑移，则凡是无法由一条链产生其 Postnikov–Stanley 多项式全部单项式的区间，其中总有竞争链可通过这种交换重排关联起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kian C. Shah"
+        ],
+        "locator": "§5, “Open problems and perspectives,” Open problem 3, p. 12. “Are slides general: for an arbitrary bad pair, are there always two competing chains which differ by moving one step from the beginning to the end, as in Example 4.2?”",
+        "path": "README.md",
+        "prior_credit": "Kian C. Shah posed the general question in Open Problem 3. His Lemma 4.2 explains how the same value transposition can be performed at either end of a chain, and Example 4.2 exhibits slides in the interval [1324, 4231].",
+        "revision": "52f86a7bf99bd6f8ecda0d35eb0366fd6359be54",
+        "sha256": "8b71ab595eb58b94e88ed4d125a0333e98716a773848d8388a8bc7dc0e38e884"
+      },
+      "state": "preparing",
+      "target_digest": "ed53311ef1dd07f7b9ce150bee1fcaa93827eb2bc9f3411e226e7eb639977fd8"
+    }
+  }
 }
