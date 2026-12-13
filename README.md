@@ -24,9 +24,9 @@ Authors: Kian C. Shah
 
 Location: §5, “Open problems and perspectives,” Open problem 3, p. 12. “Are slides general: for an arbitrary bad pair, are there always two competing chains which differ by moving one step from the beginning to the end, as in Example 4.2?”
 
-Kian C. Shah posed the general question in Open Problem 3. His Lemma 4.2 explains how the same value transposition can be performed at either end of a chain, and Example 4.2 exhibits slides in the interval [1324, 4231].
+Kian C. Shah posed the general question in Open Problem 3. His Lemma 4.2 explains how the same value transposition can be performed at either end of a chain, and Example 4.2 exhibits a slide from chain B to chain A in the interval [1324, 4231].
 
-Previous manuscript commit: `52f86a7bf99bd6f8ecda0d35eb0366fd6359be54`
+Previous manuscript commit: `d091b90d5b04abf5c44ef629f75248f7ee171436`
 
 ## 中文题名
 
