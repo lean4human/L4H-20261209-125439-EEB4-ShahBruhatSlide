@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "额外出现的 n=0 只允许两个空排列。空链已实现全部支撑，因此这一维的前提恒假。",
+      "clause": "permutation-domain",
+      "conclusion": "固定满足前提的 n、u、w 后，目标要求在该区间内实例化两条竞争链和一个首步移尾关系。",
+      "definitions": "以 List.range' 1 n 给出由一到 n 的值域，List.Perm 保证每值出现一次并保证列表长度为 n。",
+      "dependencies": "排列性通过目标所导入的 Mathlib 列表置换表达，覆盖步骤保持列表长度与元素多重集。",
+      "hypotheses": "文本 u≤w 的可比性由 BadPair 的第一合取提供，端点分别满足排列性所需的条件。",
+      "nonvacuity": "n=5 和端点 12435、53142 满足排列性，且两端有覆盖路径并构成坏对。",
+      "quantifiers": "全称量化维数 n 与两个列表，排列性和坏性先后作为前提。同一个 n 约束两个端点。",
+      "scope_and_credit": "英文第 5、19 行和中文第 37、47 行限定同一排列域。任意坏对的范围来自 Shah 第 12 页开放问题 3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻位置之间无 k，只需两值递增。等位置、越界位置、逆序值以及存在阻挡值的交换都被排除。",
+      "clause": "upward-cover",
+      "conclusion": "恰当的条件成立时，该位置交换生成一条强 Bruhat 向上覆盖，逆序数恰增加一。",
+      "definitions": "swap 用原列表的两个值重写各自的另一位置。Cover 要求值递增且中间没有落在开区间内的值。",
+      "dependencies": "盖关系依赖对合法位置的列表读取与交换。位置界限保证 getD 返回原排列中的实际值。",
+      "hypotheses": "p.1 < p.2 与 p.2 < u.length 使两端和区间内每个 k 都合法。两位置的值来自当前排列。",
+      "nonvacuity": "在 12435 中交换前两位得到 21435，是固定反例中可以实际发生的一个向上覆盖。",
+      "quantifiers": "对当前排列和一对位置检验严格递增，随后对两位置之间的每个 k 检验禁止条件。",
+      "scope_and_credit": "英文第 19 行与中文第 47 行表达同一盖关系。来源是 Shah 第 2 页记号 1 与定义 1.1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表成为链恰在 u=w 时成立。任意非空覆盖列表的逆序数严格增加，不能返回共同起点。",
+      "clause": "saturated-chain",
+      "conclusion": "从共同起点和完整位置交换列表可唯一重建所有中间状态。反过来，每个覆盖决定唯一位置对。",
+      "definitions": "Chain 的 nil 留在原排列，cons 将从当前排列出发的一步合法覆盖接到其后的饱和链。",
+      "dependencies": "链证据依赖 Cover 和 swap。固定证明用 mem_chains 与 mem_intervalChains 把搜索连接到任意合法链。",
+      "hypotheses": "链的每一步都对已更新的排列检验 Cover。最后必须到达 w，两个端点固定在同一强 Bruhat 区间。",
+      "nonvacuity": "[12435,53142] 的逆序数差是六，独立枚举实际得到 480 条不同的六步覆盖路径。",
+      "quantifiers": "对每个声称的 u 到 w 的链序列，逐步检验首交换，并在新状态检验整个剩余列表。",
+      "scope_and_credit": "英文第 19 行与中文第 47 行都要求两列交换给出指定端点之间的饱和链。来源是 Shah 定义 1.1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空积为一，对应长 n−1 的全零向量。相邻位置的标签只有一个变量，递归只能增加该坐标。",
+      "clause": "chain-support",
+      "conclusion": "HasMonomial 为真恰在该指数向量出现在链权支撑中。重复的选法只增加系数，无法抵消项。",
+      "definitions": "位置对 (a,b) 的标签依次包含 [a,b) 的变量。乘积展开由各标签选一个变量，累加相应坐标。",
+      "dependencies": "指数表以 replicate 初始化，以 modify 增加坐标。数学解释依赖每个标签系数正且乘法分配律。",
+      "hypotheses": "每个 Cover 的位置对有效，故一基标签 x_a 到 x_{b−1} 变为合法的零基指数坐标。",
+      "nonvacuity": "反例中的指数向量 (1,2,0,3) 和 (4,1,0,1) 各由合法选法取得，总次数均为六。",
+      "quantifiers": "对每个非空链标签，存在一个在其允许区间内的变量指标，并递归为其余标签选择变量。",
+      "scope_and_credit": "英文第 7 行与中文第 39 行均保留标签与链权定义。Shah 定义 1.2 和记号 2 给出出处。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不可比端点缺少可比性证据。等端点的空链恰覆盖支撑之并，两类情形都不构成坏对。",
+      "clause": "bad-pair",
+      "conclusion": "坏性排除实现全部单项式的任何候选链，对候选链的要求比仅排除某个已知竞争链更强。",
+      "definitions": "BadPair 以所有链权支撑的并来表达无 SCNP。正的阶乘分母不改变该并中的任何项。",
+      "dependencies": "比较量化依赖 Chain 与 HasMonomial 的精确含义。固定证明的 supportCheck 用两个缺一不可的项作证。",
+      "hypotheses": "u≤w 通过 Chain 的存在获得。支撑等式两边的每个见证链都必须从 u 起步并在 w 结束。",
+      "nonvacuity": "在五元实例中，两个指定指数分别在 60 条与 30 条链中出现，且没有一条链包含这两个指数。",
+      "quantifiers": "先存在一条可比链，再否定存在一个候选链，使每个指数表的支撑成员资格当且仅当它属于某条链的支撑。",
+      "scope_and_credit": "英文第 7 行与中文第 39 行均用支撑之并定义坏对。来源是 Shah 第 2–3 页定义 1.2–1.4 和记号 2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单变量窗口允许 i+1=j，完整窗口允许 j=n−1。n≤1 时没有任何非空窗口可供比较。",
+      "clause": "window-order",
+      "conclusion": "逐分量比较方向与纸面 g_C 一致。被一个窗口部分覆盖的标签不会计入该窗口的计数。",
+      "definitions": "windowCount 逐步检验窗口左端不超过标签左端且标签右端不超过窗口右端，计入每一次满足的覆盖。",
+      "dependencies": "WindowLE 使用 windowCount 过滤整条链。固定证书的 vectorLE_iff 证明了枚举逐项比较的等价性。",
+      "hypotheses": "链的合法盖标签是非空的半开区间 [a,b)。一基闭窗口 {i+1,…,j} 对应零基 [i,j)。",
+      "nonvacuity": "反例有四个变量和十个非空连续窗口，共得到 53 种不同的十维窗口向量。",
+      "quantifiers": "WindowLE 对所有 i<j<n 的起止指标比较两个链的计数，一个指标对对应一个非空连续窗口。",
+      "scope_and_credit": "英文第 9 行与中文第 41 行的计数都要求标签全部变量落在窗口内。出处是 Shah 第 3 页定义 1.6。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若只存在一个窗口向量，所有链都达到极小。窗口向量不可比时可以有多个不同的极小元。",
+      "clause": "competing-chain",
+      "conclusion": "更小而不同的向量会排除 c，达到同一个极小向量的多条链各自都是竞争链。",
+      "definitions": "逐分量小于等于在两个方向同时成立恰是窗口向量相等，从而定义偏序的极小元。",
+      "dependencies": "依赖 Chain 与 WindowLE。固定证明以 mem_competingChains 检查枚举到的链恰等于形式定义。",
+      "hypotheses": "Competing 明确要求 c 自身属于区间，比较对象 d 也必须属于同一端点间的饱和链。",
+      "nonvacuity": "五元区间的两个极小窗口向量分别由七条及十一条不同的位置交换列表实现，合计十八条竞争链。",
+      "quantifiers": "对区间中每一条候选链 d，若它的全部分量小于等于所审链 c，则要求反向逐分量小于等于。",
+      "scope_and_credit": "英文第 9、19 行和中文第 41、47 行都保留逐分量极小性与同值规则。Shah 第 3 页定义 1.7 给出极小性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "tail 为空时，同一对值在原排列中唯一决定位置对，进而两列表相同，违背显式不等。",
+      "clause": "slide",
+      "conclusion": "c=p::tail 且 d=tail++[q] 要求除搬移的一步外其余位置交换按完全相同的顺序出现。",
+      "definitions": "从同一起点按 tail 重放得到 v，再比较 u 在 p 与 v 在 q 上交换的值，正是值交换的重新定位。",
+      "dependencies": "依赖函数 swap 的左折叠与列表中值的唯一性，且与引理 4.2 中值交换和位置交换可交换相符。",
+      "hypotheses": "两链分别是合法覆盖链，故 p 和 q 的实际位置有效，两对被交换的值都按递增顺序出现。",
+      "nonvacuity": "例 4.2 在 B 首步交换值 1 与 2。把 t12、t14、t34 从 1324 开始重放后，A 末步仍交换这两个值。",
+      "quantifiers": "对固定有序链对，存在首位置对 p、共用顺序列表 tail 与末位置对 q，且两条链列表不同。",
+      "scope_and_credit": "英文第 11 行与中文第 43 行明确两种交换的不同作用。Shah 第 8–9 页引理 4.2 与例 4.2 给出 B 到 A 的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两条竞争链即使有相同窗口向量也可作为不同见证，但相同交换列表无法满足 Slide。",
+      "clause": "existential-conclusion",
+      "conclusion": "一旦有一个坏对不存在任何满足三项合取的有序链对，就能否证这一全称存在命题。",
+      "definitions": "Competing 同时包含合法饱和链和窗口极小性，Slide 将两者联系为同一值交换在首末的重排。",
+      "dependencies": "固定 Lean 证明 的 no_slide 先排除共用位置序列，result 再以两个端点的排列性及 bad 实例化全称结论。",
+      "hypotheses": "两个 Competing 都使用同一 n、u、w，且 Slide 在共同起点 u 解释重新定位的值交换。",
+      "nonvacuity": "五元反例的十八个五步后缀都没有出现在竞争链前缀中，故任取两条竞争链组成的有序对都无法滑移。",
+      "quantifiers": "在任意满足前提的区间内存在一对有序链 c、d，由 Slide 的不等条件保证链是两个不同的见证。",
+      "scope_and_credit": "英文第 5 行和中文第 37 行保留 Shah 原问题。Trureturing 的第 307–314 行给出后来否证，Blueprint 第 135 行登记同一结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c1376cd7f9e72c0fed302fc73824b878e0ddd1a76a341fbe4ab781edb1c5c4f3",
+  "repository": "lean4human/L4H-20261209-125439-EEB4-ShahBruhatSlide",
+  "reviewer_operation": "site-review-hhY5OyARO2nto1HNhHst9T2fOaW_5yelIwAL4p4BP-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "审核由 Codex（GPT-6）独立完成。revised-context.json 与 revised-admin.json 的 revision 均为 8，sourceRevision 为 28f1f68bfc37a40062dbfeeb19b0850b68ccead4。审核坐标中的 README、Target.lean 链接及管理稿的 publicationUrl 均指向该提交。管理稿的 leanStatement 与冻结目标逐字节一致，目标 SHA-256 为 ed53311ef1dd07f7b9ce150bee1fcaa93827eb2bc9f3411e226e7eb639977fd8。两种语言的题名、题面、假设和出处与 README 相应段落一致。KaTeX 严格渲染成功 51 处。\n\nrevised-admin.json 的 /content/references/0 以 open-as-of 标注 Shah 提出的问题，日期 2026-11-27 与 orig.pdf 首页的 arXiv v1 日期相同，英文引句与 orig.pdf 第 12 页及 orig.txt 第 647–648 行一致。中文来源保留了任意坏对以及把一步移到末尾的要求。/content/references/1 至 /content/references/3 是论文定义和例证的定位，分别落在第 2–3 页、第 3 页和第 8–9 页。https://arxiv.org/pdf/2611.37903v1#page=12\n\n第一轮关于滑移方向的意见已落实到 /content/targetRegistration/priorCredit 和 revised-readme.md 第 27 行。按论文的一基记号，例 4.2 中 B 的首步是 t13，A 的末步是 t24，两步均交换值 1 与 2。两链共用按原顺序排列的 t12、t14、t34。把这些公共交换施于 1324 得到 4132，恰在位置 2 与 4 找到那两个值。第 9 页文字与图 4 也指明这一次 B 到 A 的滑移。https://arxiv.org/pdf/2611.37903v1#page=8\n\n第一轮关于定理链接的意见已落实到 /content/references/4/url 和 /preview/references/4/url。两处均锚定第 307–314 行，完整覆盖 ShahBruhatSlideRefutation.result。固定 solution.lean 与链接对应提交的文件逐字节一致。/content/references/4 的 prior-solution 角色以及中英文引文均将后来的五元否证归给 Trureturing 贡献者。https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/D5/S0/Certificates/Combinatorics/ShahBruhatSlideRefutation.lean#L307-L314\n\n/content/references/5 是同一证明的 Blueprint 旁证。固定 blueprint.md 与该提交中的文件逐字节一致，第 127–133 行定理 1.11 指向同一 Lean 声明，第 135 行即引文定位处登记 refuted，第 143 行描述枚举证书。该引文未赋予第二个解答角色。https://github.com/the-omega-institute/trureturing/blob/0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5/Blueprint/D5/S0/Certificates/Combinatorics/ShahBruhatSlideRefutation.md#L135\n\n独立枚举以逆序数增加 1 生成所有位置交换，并在 S₅ 的 120 个状态、444 个向上覆盖上与 Shah 的判据交叉核对。`mem_intervalChains` 与 `mem_competingChains` 在固定证明中把枚举连接到全体饱和链及全体竞争链。第 276–288 行 `bad` 用两个分别出现的指数向量排除任一链实现支撑之并，第 291–305 行 `no_slide` 排除所有有序竞争链对。最后对全称命题代入 n=5、12435、53142 及排列性和坏性证明，产生矛盾。审核依据为固定原件与独立枚举，未运行 Lean 或 Lake。",
+  "source_digest": "78990ec9a95e2285aa7124093f89586550bd3ad0936bf0d9892188587325908d",
+  "target_id": "proposition"
+}
